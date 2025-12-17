@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte: Consumo Eléctrico Nacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Fuentes formales e institucionales */
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc; /* Gris muy claro */
+            color: #334155; /* Gris oscuro para texto */
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Estilo de tarjeta oficial */
+        .official-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        /* Acento institucional (Azul Marino) */
+        .accent-border {
+            border-left: 4px solid #1e3a8a; /* Blue-900 */
+        }
+
+        /* Tabla estilo reporte */
+        table {
+            width: 100%;
+        }
+        
+        thead th {
+            letter-spacing: 0.05em;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        /* Línea divisoria vertical para la tabla doble */
+        .split-border {
+            border-right: 1px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar Oficial -->
+    <nav class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+                    <!-- Logo simulado institucional -->
+                    <div class="bg-blue-900 text-white p-2 rounded-sm">
+                        <i class="fa-solid fa-scale-balanced text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="brand-font text-lg font-bold text-gray-800 leading-tight">Sistema Nacional de Información</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-widest">Estadística Educativa</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-6">
+                    <div class="text-right border-r border-gray-200 pr-6 mr-0">
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-0">Docente Responsable</p>
+                        <p class="text-sm font-bold text-blue-900 leading-tight">Profesor Daniel Chablé</p>
+                    </div>
+                    <div class="text-sm text-gray-500 font-semibold bg-gray-50 px-3 py-1 rounded border border-gray-200 shadow-sm">
+                        Ciclo 2024-2025
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- Header Section -->
+        <div class="mb-8 border-b border-gray-300 pb-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                Reporte de Consumo Energético
+            </h1>
+            <p class="text-gray-600 max-w-3xl">
+                Base de datos oficial desglosada por Entidad Federativa para fines de análisis estadístico.
+                <br><span class="text-sm text-gray-500">Periodo de referencia: Anual (2023)</span>
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
+            
+            <!-- Sidebar / Contexto -->
+            <div class="xl:col-span-1 space-y-6">
+                <!-- Ficha Técnica -->
+                <div class="official-card rounded-lg p-6 accent-border">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                        <i class="fa-solid fa-file-contract text-blue-900"></i> Ficha Técnica
+                    </h2>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex flex-col">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Variable de Estudio</span>
+                            <span class="text-gray-800 font-medium">Consumo Eléctrico Total</span>
+                        </li>
+                        <li class="flex flex-col">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Unidad de Medida</span>
+                            <span class="text-gray-800 font-medium">Gigawatts-hora (GWh)</span>
+                        </li>
+                        <li class="flex flex-col">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Cobertura Geográfica</span>
+                            <span class="text-gray-800 font-medium">32 Entidades Federativas</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nota Informativa -->
+                <div class="bg-blue-50 border border-blue-100 rounded-lg p-5">
+                    <h3 class="font-bold text-blue-900 mb-2 text-sm uppercase">Instrucciones al Estudiante</h3>
+                    <p class="text-sm text-blue-800 mb-0 leading-relaxed">
+                        Utilice la tabla de datos adjunta para generar una <strong>distribución de frecuencias</strong>. Asegúrese de calcular correctamente las marcas de clase antes de trazar el polígono.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Data Table Section -->
+            <div class="xl:col-span-3">
+                <div class="official-card rounded-lg overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-bold text-gray-700">Tabla de Datos 1.1</h2>
+                        <span class="text-xs font-mono bg-white border border-gray-200 px-2 py-1 rounded text-gray-500">
+                            ID: SEN-2023-MX
+                        </span>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="text-left border-collapse">
+                            <thead class="bg-gray-100 text-gray-600 border-b border-gray-300">
+                                <tr>
+                                    <th class="p-3 pl-6 font-bold text-xs uppercase">Estado</th>
+                                    <th class="p-3 pr-6 font-bold text-xs uppercase text-right split-border">Consumo (GWh)</th>
+                                    <th class="p-3 pl-6 font-bold text-xs uppercase">Estado</th>
+                                    <th class="p-3 pr-6 font-bold text-xs uppercase text-right">Consumo (GWh)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700 text-sm">
+                                <!-- Filas de datos -->
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Aguascalientes</td><td class="p-3 pr-6 text-right font-mono split-border">5,600</td>
+                                    <td class="p-3 pl-6 font-semibold">Morelos</td><td class="p-3 pr-6 text-right font-mono">4,800</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Baja California</td><td class="p-3 pr-6 text-right font-mono split-border">13,500</td>
+                                    <td class="p-3 pl-6 font-semibold">Nayarit</td><td class="p-3 pr-6 text-right font-mono">2,400</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Baja California Sur</td><td class="p-3 pr-6 text-right font-mono split-border">3,100</td>
+                                    <td class="p-3 pl-6 font-semibold">Nuevo León</td><td class="p-3 pr-6 text-right font-mono">26,100</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Campeche</td><td class="p-3 pr-6 text-right font-mono split-border">1,900</td>
+                                    <td class="p-3 pl-6 font-semibold">Oaxaca</td><td class="p-3 pr-6 text-right font-mono">4,200</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Chiapas</td><td class="p-3 pr-6 text-right font-mono split-border">4,500</td>
+                                    <td class="p-3 pl-6 font-semibold">Puebla</td><td class="p-3 pr-6 text-right font-mono">11,500</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Chihuahua</td><td class="p-3 pr-6 text-right font-mono split-border">18,200</td>
+                                    <td class="p-3 pl-6 font-semibold">Querétaro</td><td class="p-3 pr-6 text-right font-mono">8,700</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Ciudad de México</td><td class="p-3 pr-6 text-right font-mono split-border">12,900</td>
+                                    <td class="p-3 pl-6 font-semibold">Quintana Roo</td><td class="p-3 pr-6 text-right font-mono">5,900</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Coahuila</td><td class="p-3 pr-6 text-right font-mono split-border">17,500</td>
+                                    <td class="p-3 pl-6 font-semibold">San Luis Potosí</td><td class="p-3 pr-6 text-right font-mono">9,200</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Colima</td><td class="p-3 pr-6 text-right font-mono split-border">1,500</td>
+                                    <td class="p-3 pl-6 font-semibold">Sinaloa</td><td class="p-3 pr-6 text-right font-mono">8,400</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Durango</td><td class="p-3 pr-6 text-right font-mono split-border">6,200</td>
+                                    <td class="p-3 pl-6 font-semibold">Sonora</td><td class="p-3 pr-6 text-right font-mono">14,800</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Guanajuato</td><td class="p-3 pr-6 text-right font-mono split-border">15,200</td>
+                                    <td class="p-3 pl-6 font-semibold">Tabasco</td><td class="p-3 pr-6 text-right font-mono">5,100</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Guerrero</td><td class="p-3 pr-6 text-right font-mono split-border">3,900</td>
+                                    <td class="p-3 pl-6 font-semibold">Tamaulipas</td><td class="p-3 pr-6 text-right font-mono">13,100</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Hidalgo</td><td class="p-3 pr-6 text-right font-mono split-border">7,100</td>
+                                    <td class="p-3 pl-6 font-semibold">Tlaxcala</td><td class="p-3 pr-6 text-right font-mono">2,800</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Jalisco</td><td class="p-3 pr-6 text-right font-mono split-border">19,800</td>
+                                    <td class="p-3 pl-6 font-semibold">Veracruz</td><td class="p-3 pr-6 text-right font-mono">16,900</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">México (Edo.)</td><td class="p-3 pr-6 text-right font-mono split-border">23,400</td>
+                                    <td class="p-3 pl-6 font-semibold">Yucatán</td><td class="p-3 pr-6 text-right font-mono">6,800</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 pl-6 font-semibold">Michoacán</td><td class="p-3 pr-6 text-right font-mono split-border">9,800</td>
+                                    <td class="p-3 pl-6 font-semibold">Zacatecas</td><td class="p-3 pr-6 text-right font-mono">3,700</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-6 py-3 bg-gray-50 border-t border-gray-200 text-xs text-gray-500 flex justify-between">
+                        <span>Fuente: Elaboración propia con datos del SEN/INEGI</span>
+                        <span>Página 1 de 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-8 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center gap-4 mb-4 text-gray-400">
+                <i class="fa-solid fa-landmark"></i>
+                <i class="fa-solid fa-chart-column"></i>
+                <i class="fa-solid fa-book"></i>
+            </div>
+            <p class="text-gray-500 text-sm">Recurso Didáctico para Educación Secundaria</p>
+            <p class="text-gray-400 text-xs mt-1">Departamento de Matemáticas | © 2024</p>
+        </div>
+    </footer>
+
+</body>
+</html>
